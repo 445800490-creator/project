@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حياة - لوحة تحكم الفريق</title>
+    <link rel="stylesheet" href="team-style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- الهيدر -->
+        <header class="header">
+            <h1>🚨 حياة - لوحة التحكم</h1>
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="activeCount">0</span>
+                    <span class="stat-label">بلاغات نشطة</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="totalCount">0</span>
+                    <span class="stat-label">إجمالي البلاغات</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- قائمة البلاغات -->
+        <main class="main-content">
+            <div class="section-header">
+                <h2>البلاغات النشطة</h2>
+                <button id="refreshBtn" class="refresh-btn">🔄 تحديث</button>
+            </div>
+            
+            <div id="emergenciesList" class="emergencies-list">
+                <!-- البلاغات ستظهر هنا -->
+                <div class="empty-state">
+                    <p>لا توجد بلاغات في الوقت الحالي</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <!-- تهيئة Firebase -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyD2JCIUVm4DtrwI3Zt7L3lAdxpERtUe6L8",
+            authDomain: "hayah-emergency.firebaseapp.com",
+            projectId: "hayah-emergency",
+            storageBucket: "hayah-emergency.firebasestorage.app",
+            messagingSenderId: "505055711638",
+            appId: "1:505055711638:web:a93046e5dba14cd6018db7",
+            measurementId: "G-K1MQJC4HVJ"
+        };
+        
+        // تهيئة Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+    
+    <script src="team.js"></script>
+</body>
+</html>
